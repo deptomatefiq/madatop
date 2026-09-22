@@ -3,81 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>I Escuela MADATOP - FIQ UNL</title>
+<title>Escuela MADATOP - Matemática, Datos y Optimización | FIQ UNL</title>
+<meta name="description" content="Escuela MADATOP: Matemática, Datos y Optimización. Departamento de Matemática, Facultad de Ingeniería Química (UNL), Santa Fe. Segunda edición en 2027.">
+
+<!-- Vista previa al compartir por WhatsApp, Instagram, etc. -->
+<meta property="og:title" content="Escuela MADATOP - FIQ UNL">
+<meta property="og:description" content="Matemática, Datos y Optimización. La segunda edición será en 2027: dejanos tu mail y te avisamos.">
+<meta property="og:type" content="website">
+
 <style>
-/* --- ESTILOS BASE --- */
+/* --- ESTILOS BASE (mismos que la edición 2026) --- */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #fcfcfc; }
 
-/* --- CAMBIO 1: El fondo con la imagen FIQ.png --- */
-.hero { 
-    /* Agregamos la imagen con un degradado encima para que el texto blanco se lea bien */
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.8) 0%, rgba(118, 75, 162, 0.8) 100%), url('FIQ.png'); 
-    background-size: cover;      /* Hace que la foto cubra todo el espacio */
-    background-position: center; /* Centra la foto */
-    color: white; 
-    padding: 100px 20px;         /* Aumenté un poco el relleno para que se luzca la foto */
-    text-align: center; 
-    position: relative; 
-    overflow: hidden; 
+/* --- BARRA INSTITUCIONAL (logo FIQ) --- */
+.topbar { background: #ffffff; border-bottom: 1px solid #e8e8e8; padding: 18px 20px; text-align: center; }
+.topbar img { height: 58px; width: auto; display: inline-block; vertical-align: middle; }
+
+.hero {
+    /* Degradado limpio. Cuando tengas una foto del evento o de la Facultad,
+       descomentá la línea de abajo y comentá la de arriba: */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    /* background: linear-gradient(135deg, rgba(102,126,234,0.85) 0%, rgba(118,75,162,0.85) 100%), url('2026/fotos/foto-1.jpg'); */
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 90px 20px 80px;
+    text-align: center;
 }
-
-/* --- CAMBIO 2: Subtítulo más grande y fuerte --- */
-.hero .subtitle {
-    font-size: 2em;         /* Más grande (antes 1.8) */
-    font-weight: 800;      /* Mucho más fuerte (negrita intensa) */
-    margin-bottom: 25px;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.4); /* Sombra para que resalte sobre la imagen */
-}
-
-.hero .event-info { background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 20px; border-radius: 10px; margin: 25px auto; max-width: 600px; font-size: 1.2em; }
-
-.cta-button { display: inline-block; background: #ff6b6b; color: white; padding: 18px 40px; text-decoration: none; border-radius: 50px; font-size: 1.2em; font-weight: bold; margin-top: 20px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-.cta-button:hover { background: #ff5252; transform: translateY(-3px); }
+.hero h1 { font-size: 2.8em; line-height: 1.2; }
+.hero .subtitle { font-size: 2em; font-weight: 800; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.4); }
+.hero .sede { font-size: 1.05em; opacity: 0.95; }
 
 .container { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
 .section { margin-bottom: 60px; }
 .section h2 { color: #667eea; font-size: 2.2em; margin-bottom: 20px; position: relative; padding-bottom: 15px; }
 .section h2::after { content: ''; position: absolute; left: 0; bottom: 0; width: 80px; height: 4px; background: linear-gradient(90deg, #667eea, #764ba2); border-radius: 2px; }
 
-/* --- SECCIÓN FORMATO (NUEVA) --- */
-.formato-section { background: linear-gradient(135deg, #f6f9fc 0%, #eef2f7 100%); padding: 40px; border-radius: 15px; margin-bottom: 30px; }
-.formato-section h3 { color: #667eea; font-size: 1.8em; margin-bottom: 20px; text-align: center; }
-.formato-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 30px; }
-.formato-item { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; }
-.formato-icon { font-size: 2.5em; margin-bottom: 15px; }
-.formato-item h4 { color: #667eea; margin-bottom: 10px; }
+.cta-button { display: inline-block; background: #ff6b6b; color: white; padding: 18px 40px; text-decoration: none; border-radius: 50px; font-size: 1.15em; font-weight: bold; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border: none; cursor: pointer; }
+.cta-button:hover { background: #ff5252; transform: translateY(-3px); }
 
-/* --- ELEMENTOS DESPLEGABLES --- */
-details { background: white; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-left: 5px solid #667eea; }
-summary { padding: 25px; cursor: pointer; font-weight: bold; color: #667eea; list-style: none; display: flex; align-items: center; gap: 15px; outline: none; }
-summary::-webkit-details-marker { display: none; }
-summary::before { content: '▶'; font-size: 0.8em; transition: transform 0.3s; color: #764ba2; }
-details[open] summary::before { transform: rotate(90deg); }
+/* --- BLOQUE PRÓXIMA EDICIÓN --- */
+.proxima { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 50px 40px; border-radius: 15px; text-align: center; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.25); }
+.proxima .badge { display: inline-block; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); padding: 6px 18px; border-radius: 30px; font-size: 0.9em; font-weight: bold; letter-spacing: 1px; margin-bottom: 18px; }
+.proxima h2 { color: white; font-size: 2.4em; margin-bottom: 15px; padding: 0; }
+.proxima h2::after { display: none; }
+.proxima p { font-size: 1.15em; max-width: 620px; margin: 0 auto 12px; }
+.proxima .aclaracion { font-size: 1em; opacity: 0.9; margin-bottom: 30px; }
+.proxima .mail-alternativo { margin-top: 22px; font-size: 0.95em; opacity: 0.9; }
+.proxima .mail-alternativo a { color: white; text-decoration: underline; }
 
-.curso-content { padding: 0 25px 25px 25px; }
-.curso-area { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.85em; margin-bottom: 10px; }
-.curso-descripcion { color: #555; text-align: justify; margin-bottom: 20px; }
-.curso-requisitos { background: #fff5f5; border: 1px dashed #ff6b6b; padding: 12px; border-radius: 8px; font-size: 0.95em; margin-bottom: 15px; }
+/* --- QUÉ ES --- */
+.que-es p { margin-bottom: 18px; }
 
-.curso-docentes { background: #f7fafc; padding: 15px; border-radius: 8px; }
-.curso-docentes h4 { color: #667eea; margin-bottom: 10px; }
-.docente-item { margin: 5px 0; }
-.docente-item a { color: #667eea; text-decoration: none; font-weight: 500; }
+/* --- NÚMEROS DE LA EDICIÓN ANTERIOR --- */
+.numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin: 35px 0; }
+.numero-item { background: white; padding: 28px 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); text-align: center; border-top: 4px solid #667eea; }
+.numero-item .dato { font-size: 2.4em; font-weight: 800; color: #764ba2; line-height: 1.1; }
+.numero-item .etiqueta { color: #555; font-size: 0.98em; margin-top: 6px; }
 
-.bloque { background: #f8fafc; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 3px solid #764ba2; }
-.bloque-horario { font-weight: bold; color: #667eea; }
+/* --- GALERÍA DE FOTOS --- */
+.galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 35px 0; }
+.galeria a { display: block; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); line-height: 0; }
+.galeria img { width: 100%; height: 230px; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.galeria a:hover img { transform: scale(1.06); }
+.galeria-pie { text-align: center; color: #777; font-size: 0.92em; margin-top: -18px; margin-bottom: 35px; }
 
-/* --- INFO BOXES --- */
-.info-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-.info-box { background: white; padding: 25px; border-radius: 12px; border-top: 4px solid #667eea; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-.hostel-links a { color: #764ba2; text-decoration: none; display: block; margin: 5px 0; font-size: 0.9em; }
+/* --- ÁREAS --- */
+.areas-lista { display: flex; flex-wrap: wrap; gap: 12px; margin: 25px 0 35px; }
+.area-chip { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 8px 18px; border-radius: 20px; font-size: 0.95em; }
 
-.preinscripcion { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 50px; border-radius: 15px; text-align: center; }
+/* --- CAJA EDICIÓN ANTERIOR --- */
+.edicion-card { background: linear-gradient(135deg, #f6f9fc 0%, #eef2f7 100%); border-radius: 15px; padding: 40px; }
+.edicion-card h3 { color: #667eea; font-size: 1.6em; margin-bottom: 8px; }
+.edicion-card .fecha { color: #666; margin-bottom: 20px; }
+.edicion-card .cta-button { padding: 14px 32px; font-size: 1.05em; }
 
+/* --- EDICIONES (índice histórico) --- */
+.ediciones-lista { list-style: none; }
+.ediciones-lista li { background: white; border-left: 5px solid #667eea; border-radius: 10px; padding: 20px 25px; margin-bottom: 15px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; }
+.ediciones-lista .titulo-edicion { font-weight: bold; color: #667eea; font-size: 1.1em; }
+.ediciones-lista .detalle-edicion { color: #666; font-size: 0.95em; }
+.ediciones-lista a.ver { color: #764ba2; text-decoration: none; font-weight: bold; white-space: nowrap; }
+.ediciones-lista a.ver:hover { text-decoration: underline; }
+.ediciones-lista .pendiente { color: #999; font-style: italic; font-size: 0.95em; }
 
+/* --- SPONSORS --- */
+.sponsors { text-align: center; padding: 20px; }
+.sponsors h3 { color: #495057; margin-bottom: 25px; font-weight: 600; }
+.sponsors-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; align-items: center; }
+.sponsor-card { width: 200px; min-height: 120px; padding: 20px; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 0.3s ease; border: 1px solid #f0f0f0; }
+.sponsor-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); border-color: #e0e0e0; }
 
-/* --- FOOTER (ESPACIADO CORREGIDO) --- */
+/* --- FOOTER --- */
 footer { background: #2d3748; color: #cbd5e0; padding: 60px 20px 40px; text-align: center; }
 .footer-container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
 .footer-section h4 { color: white; margin-bottom: 20px; font-size: 1.2em; }
@@ -85,518 +103,134 @@ footer { background: #2d3748; color: #cbd5e0; padding: 60px 20px 40px; text-alig
 .footer-links a:hover { color: white; }
 .footer-bottom { margin-top: 50px; padding-top: 20px; border-top: 1px solid #4a5568; font-size: 0.9em; opacity: 0.7; }
 
+@media (max-width: 600px) {
+    .topbar { padding: 14px 16px; }
+    .topbar img { height: 40px; max-width: 100%; }
+    .hero h1 { font-size: 2em; }
+    .hero .subtitle { font-size: 1.4em; }
+    .proxima { padding: 35px 22px; }
+    .proxima h2 { font-size: 1.8em; }
+    .edicion-card { padding: 28px 22px; }
+}
 </style>
 </head>
 <body>
 
+<a href="https://www.fiq.unl.edu.ar/" target="_blank" class="topbar" style="display:block; text-decoration:none;">
+    <img src="FIQ.png" alt="UNL - Facultad de Ingeniería Química">
+</a>
+
 <section class="hero">
-    <div class="hero-content">
-        <h1>I Escuela MADATOP</h1>
-        <p class="subtitle">Matemática, Datos y Optimización</p>
-        <p>¡Vení a descubrir la investigación de vanguardia en la UNL!<br>Tres días intensos para potenciar tu futuro académico y profesional.</p>
-        <div class="event-info">
-            <strong>📅 7, 8 y 9 de Mayo de 2026</strong><br>
-            📍 Facultad de Ingeniería Química (FIQ-UNL), <br> Santiago del Estero 2829, Santa Fe
-        </div>
-        <!-- <a href="#preinscripcion" class="cta-button">¡Me interesa! Quiero inscribirme</a> -->
-         <a href="#cronograma" class="cta-button">Cronograma general</a>
-    </div>
+    <h1>Escuela MADATOP</h1>
+    <p class="subtitle">Matemática, Datos y Optimización</p>
+    <p class="sede">Departamento de Matemática<br>Facultad de Ingeniería Química (FIQ-UNL) · Santa Fe, Argentina</p>
 </section>
 
 <div class="container">
+
+    <!-- ===== PRÓXIMA EDICIÓN ===== -->
     <section class="section">
-        <h2>Acerca del Evento</h2>
-        <p><strong>¡Impulsá tu carrera en la FIQ!</strong></p><br> 
-        <p>La Escuela MADATOP nace desde el Departamento de Matemática con un objetivo claro: mostrarte qué hay más allá de las materias de grado. Si sos estudiante avanzado (o graduado) de Matemática, Ciencia de Datos o carreras afines, este es tu lugar.</p><br> 
-        <p>Durante tres días, exploraremos temas que no están en las currículas tradicionales, dictados por quienes hoy lideran las líneas de investigación en nuestra casa de estudios. Es la oportunidad ideal para conocer de cerca nuestras opciones de posgrado y charlar mano a mano con docentes e investigadores.</p>
+        <div class="proxima">
+            <span class="badge">PRÓXIMA EDICIÓN</span>
+            <h2>II Escuela MADATOP · 2027</h2>
+            <p>Después del resultado de la primera edición, la Escuela vuelve en 2027.</p>
+            <p class="aclaracion">Todavía estamos definiendo fechas, cursos y docentes. Dejanos tu mail y te escribimos apenas abramos la convocatoria.</p>
+
+            <!-- ⬇️ REEMPLAZAR por el link del formulario de avisos -->
+            <a href="https://forms.gle/jB2U7aqBBrFbZjau6" target="_blank" class="cta-button">✉️ Avisame cuando haya información</a>
+
+            <p class="mail-alternativo">
+                También podés escribirnos a <a href="mailto:madatop.santafe@gmail.com">madatop.santafe@gmail.com</a>
+            </p>
+        </div>
     </section>
 
+    <!-- ===== QUÉ ES ===== -->
+    <section class="section que-es">
+        <h2>¿Qué es la Escuela MADATOP?</h2>
+        <p>La Escuela MADATOP nace desde el Departamento de Matemática de la FIQ-UNL con un objetivo claro: mostrar qué hay más allá de las materias de grado.</p>
+        <p>Durante tres días se recorren temas que no están en las currículas tradicionales, dictados por quienes hoy lideran las líneas de investigación en nuestra casa de estudios. Está pensada para estudiantes avanzados y graduados de Matemática, Ciencia de Datos y carreras afines, y es también una oportunidad para conocer de cerca las opciones de posgrado y charlar mano a mano con docentes e investigadores.</p>
+
+        <div class="areas-lista">
+            <span class="area-chip">Análisis Armónico</span>
+            <span class="area-chip">Lógica Algebraica</span>
+            <span class="area-chip">Datos</span>
+            <span class="area-chip">Estadística</span>
+            <span class="area-chip">Análisis Numérico</span>
+            <span class="area-chip">Optimización</span>
+        </div>
+    </section>
+
+    <!-- ===== CÓMO FUE LA PRIMERA EDICIÓN ===== -->
     <section class="section">
-        <h2>Formato del Evento</h2>
-        <div class="formato-section">
-            <h3>¿Cómo funciona la Escuela MADATOP?</h3>
-            <p style="text-align: center; color: #555; margin-bottom: 25px;">Durante tres días intensivos, explorarás seis áreas fundamentales de la matemática aplicada. Cada día se desarrollan dos cursos con un formato diseñado para maximizar el aprendizaje y la interacción.</p>
+        <h2>Cómo fue la primera edición</h2>
 
-            <div class="formato-grid">
-                <div class="formato-item">
-                    <div class="formato-icon">📚</div>
-                    <h4>6 Cursos</h4>
-                    <p>Uno por cada área temática, dictados por especialistas</p>
-                </div>
-                <div class="formato-item">
-                    <div class="formato-icon">📅</div>
-                    <h4>3 Días</h4>
-                    <p>Dos cursos por día, mañana y tarde</p>
-                </div>
-                <div class="formato-item">
-                    <div class="formato-icon">⏰</div>
-                    <h4>Bloques Interactivos</h4>
-                    <p>Cada sesión de 1h 30min se estructura en: 40min + 10min pausa + 40min</p>
-                </div>
-                <div class="formato-item">
-                    <div class="formato-icon">💬</div>
-                    <h4>Espacios de Diálogo</h4>
-                    <p>Las pausas son momentos para interactuar con docentes y compañeros</p>
-                </div>
+        <div class="numeros">
+            <div class="numero-item">
+                <div class="dato">3</div>
+                <div class="etiqueta">días intensivos</div>
+            </div>
+            <div class="numero-item">
+                <div class="dato">6</div>
+                <div class="etiqueta">cursos, uno por área</div>
+            </div>
+            <div class="numero-item">
+                <div class="dato">45+</div>
+                <div class="etiqueta">participantes de todo el país</div>
+            </div>
+            <div class="numero-item">
+                <div class="dato">Becas</div>
+                <div class="etiqueta">alojamiento y almuerzos</div>
             </div>
         </div>
 
-<section class="section">
-    <h2>Cursos y Ejes Temáticos</h2>
-    <p style="margin-bottom: 30px;">Hacé clic en cada área para ver el detalle de los cursos:</p>
+        <!-- ===== FOTOS =====
+             Poné los archivos en la carpeta 2026/fotos/ con estos nombres
+             (o cambiá los nombres acá). Agregá o sacá bloques según cuántas tengas.
+             Escribí un "alt" real en cada una: describe la foto para quien no la ve. -->
+        <div class="galeria">
+            <a href="2026/fotos/foto-1.jpg" target="_blank">
+                <img src="2026/fotos/foto-06.jpg" alt="Participantes durante una de las clases de la Escuela MADATOP 2026" loading="lazy">
+            </a>
+            <a href="2026/fotos/foto-2.jpg" target="_blank">
+                <img src="2026/fotos/foto-09.jpg" alt="Docente dictando uno de los cursos" loading="lazy">
+            </a>
+            <a href="2026/fotos/foto-3.jpg" target="_blank">
+                <img src="2026/fotos/foto-10.jpg" alt="Coffee break e intercambio entre participantes y docentes" loading="lazy">
+            </a>
+        </div>
+        <p class="galeria-pie">Imágenes de la I Escuela MADATOP, mayo de 2026.</p>
 
-    <!-- ANÁLISIS ARMÓNICO -->
-    <details>
-        <summary>Análisis Armónico</summary>
-        <div class="curso-content">
-            <span class="curso-area">Jueves 7 de Mayo</span>
-            <h3>Operadores, pesos y espacios funcionales en Análisis Armónico</h3>
-            <p class="curso-descripcion">Curso que introduce los operadores fundamentales del Análisis Armónico y explica cómo la presencia de pesos modifica —y en muchos casos preserva— sus propiedades de acotación. Se mostrará por qué el estudio conjunto de operadores y espacios con peso es una herramienta central en el análisis teórico contemporáneo. 
-En una primera etapa se estudiarán las funciones peso junto a algunas de sus propiedades fundamentales, estableciendo luego relaciones entre éstas y algunos de los operadores centrales del análisis, así como también el estudio de los espacios funcionales donde actúan.</p>
+        <div class="edicion-card">
+            <h3>I Escuela MADATOP</h3>
+            <p class="fecha">📅 7, 8 y 9 de mayo de 2026 &nbsp;·&nbsp; 📍 FIQ-UNL, Santa Fe</p>
+            <p style="margin-bottom: 25px;">En la web de la primera edición está todo el detalle: el programa completo, los cursos con sus docentes, el cronograma día por día y <strong>los materiales de cada curso para descargar</strong>. Es la mejor forma de ver de qué se trata la Escuela.</p>
+            <a href="2026/" class="cta-button">Ver la edición 2026 →</a>
+        </div>
+    </section>
 
-            <div class="curso-docentes">
-                <h4>👨‍🏫 Docentes</h4>
-                <div class="docente-item">
-                    <a href="https://www.researchgate.net/profile/Fabio-Berra">Fabio Berra</a>, <a href="https://www.researchgate.net/profile/Rocio-Ayala-5">Rocío Ayala</a>
+    <!-- ===== TODAS LAS EDICIONES ===== -->
+    <section class="section">
+        <h2>Ediciones</h2>
+        <ul class="ediciones-lista">
+            <li>
+                <div>
+                    <div class="titulo-edicion">II Escuela MADATOP · 2027</div>
+                    <div class="detalle-edicion">Fechas y cursos a confirmar</div>
                 </div>
-            </div>
-            <p><strong>Coordinador:</strong> <a href="https://www.researchgate.net/profile/Pablo-Quijano">Pablo Quijano</a></p>
-
-            <!-- Botones de Materiales -->
-            <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
-                <a href="cursos/2026_madatop_analisis.pdf" target="_blank" style="text-decoration: none; background-color: #0d6efd; color: white; padding: 8px 12px; border-radius: 5px; font-size: 0.9em; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">📄 Material del curso</a>
-                <a href="cursos/2026_madatop_analisis_notas.pdf" target="_blank" style="text-decoration: none; background-color: #0d6efd; color: white; padding: 8px 12px; border-radius: 5px; font-size: 0.9em; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">📄 Notas del curso</a>
-<a href="grupos/area_analisis_A.pdf" target="_blank" style="text-decoration: none; background-color: #198754; color: white; padding: 8px 12px; border-radius: 5px; font-size: 0.9em; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">👥 Presentación del área (I)</a>
-<a href="grupos/area_analisis_B.pdf" target="_blank" style="text-decoration: none; background-color: #198754; color: white; padding: 8px 12px; border-radius: 5px; font-size: 0.9em; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">👥 Presentación del área (II)</a>
-
-                
-            </div>
-        </div>
-    </details>
-
-    <!-- LÓGICA ALGEBRAICA -->
-    <details>
-        <summary>Lógica Algebraica</summary>
-        <div class="curso-content">
-            <span class="curso-area">Jueves 7 de Mayo</span>
-            <h3>El Teorema de Incompletitud de Gödel: El límite donde la Matemática se encuentra consigo misma</h3>
-            <p class="curso-descripcion">El (primer) Teorema de Incompletitud de Gödel nos dice que, en cualquier sistema axiomático suficientemente complejo, siempre existirán declaraciones matemáticas que son verdaderas pero imposibles de demostrar dentro de ese mismo sistema. Con el objetivo entender la idea detrás de este resultado, en este curso haremos una introducción a las teorías de primer orden y los teoremas de completitud, para luego introducir la Aritmética de Peano y así llegar a los teoremas de incompletitud.</p>
-
-            <div class="curso-docentes">
-                <h4>👨‍🏫 Docentes</h4>
-                <div class="docente-item">
-                    <a href="https://bicyt.conicet.gov.ar/fichas/p/manuela-busaniche">Manuela Busaniche</a>, <a href="https://ri.conicet.gov.ar/author/65356">Penélope Cordero</a>, <a href="https://www.researchgate.net/profile/Conrado-Gomez-2">Conrado Gómez</a>, <a href="https://bicyt.conicet.gov.ar/fichas/p/miguel-andres-marcos">Miguel Marcos</a>
+                <span class="pendiente">Próximamente</span>
+            </li>
+            <li>
+                <div>
+                    <div class="titulo-edicion">I Escuela MADATOP · 2026</div>
+                    <div class="detalle-edicion">7, 8 y 9 de mayo · 6 cursos · Materiales disponibles</div>
                 </div>
-            </div>
-            <p><strong>Coordinador:</strong> <a href="https://bicyt.conicet.gov.ar/fichas/p/miguel-andres-marcos">Miguel Marcos</a></p>
-
-            <!-- Botones de Materiales -->
-            <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
-                <a href="cursos/2026_madatop_logica.pdf" target="_blank" style="text-decoration: none; background-color: #0d6efd; color: white; padding: 8px 12px; border-radius: 5px; font-size: 0.9em; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">📄 Material del curso</a>
-            </div>
-        </div>
-    </details>
-                
-    <!-- DATOS -->
-    <details>
-        <summary>Datos</summary>
-        <div class="curso-content">
-            <span class="curso-area">Viernes 8 de Mayo</span>
-            <h3>Principios del procesamiento de señales de electroencefalografía</h3>
-            <p class="curso-descripcion">Curso que abarca la comprensión de herramientas matemáticas que definen los principios básicos del procesamiento de datos de electroencefalografía. Transformada de Fourier, espectrogramas, periodogramas. Aplicaciones a interfaces cerebro-computadora.</p>
-            
-            <div class="curso-docentes">
-                <h4>👨‍🏫 Docentes</h4>
-                <div class="docente-item">
-                    <a href="https://share.google/SwoYQK8ktKeLVOHz7" target="_blank">Victoria Peterson</a>, <a href="https://share.google/YU2I9xSV5bg4pPte3" target="_blank">Catalina Galván</a>, <a href="https://share.google/rMguqe5W9LCWrMFhI" target="_blank">Ma. Emilia Joerin</a>
-                </div>
-            </div>
-            <p><strong>Coordinadora:</strong> <a href="https://sites.google.com/site/lilianaforzani/english">Liliana Forzani</a></p>
-
-            <!-- Botones de Materiales -->
-            <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
-                 <a href="cursos/2026_madatop_datos.pdf" target="_blank" style="text-decoration: none; background-color: #0d6efd; color: white; padding: 8px 12px; border-radius: 5px; font-size: 0.9em; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">📄 Material del curso y Presentación del área</a>
-            </div>
-        </div>
-    </details>
-
-    <!-- ESTADÍSTICA -->
-    <details>
-        <summary>Estadística</summary>
-        <div class="curso-content">
-            <span class="curso-area">Viernes 8 de Mayo</span>
-            <h3>Inferencia basada en bootstrap: teoría asintótica y aplicaciones</h3>
-            <p class="curso-descripcion">El curso presenta el método bootstrap como una herramienta alternativa para la inferencia estadística. Se introducen la distribución empírica y los principios del remuestreo, junto con resultados asintóticos que justifican el método. A partir de allí, se desarrollan implementaciones computacionales del método y se analizan ejemplos mediante simulación. Se requieren contenidos mínimos de Probabilidad e inferencia estadística.</p>
-            
-            <div class="curso-docentes">
-                <h4>👨‍🏫 Docentes</h4>
-                <div class="docente-item">
-                    <a href="https://scholar.google.com/citations?user=grzdBLIAAAAJ&hl" target="_blank">Andrea Bergesio</a>, <a href="https://scholar.google.com/citations?user=yJqVf3kAAAAJ&hl=en" target="_blank">Fabricio Chiappini</a>, <a href="https://scholar.google.com/citations?hl=en&user=oUPnc_cAAAAJ" target="_blank">Stefania D'Iorio</a>
-                </div>
-            </div>
-            <p><strong>Coordinadora:</strong> <a href="https://scholar.google.com/citations?user=grzdBLIAAAAJ&hl">Andrea Bergesio</a></p>
-
-            <!-- Botones de Materiales -->
-            <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
-                <a href="cursos/2026_madatop_estadistica.zip" download style="text-decoration: none; background-color: #0d6efd; color: white; padding: 8px 12px; border-radius: 5px; font-size: 0.9em; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-    📦 Descargar carpeta del curso
-</a>
-                <a href="grupos/area_estadistica.pdf" target="_blank" style="text-decoration: none; background-color: #198754; color: white; padding: 8px 12px; border-radius: 5px; font-size: 0.9em; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">👥 Presentación del área</a>
-            </div>
-        </div>
-    </details>
-
-    <!-- ANÁLISIS NUMÉRICO -->
-    <details>
-        <summary>Análisis Numérico</summary>
-        <div class="curso-content">
-            <span class="curso-area">Sábado 9 de Mayo</span>
-            <h3>Introducción a sistemas dinámicos y control en ecología y biomedicina</h3>
-            <p class="curso-descripcion">Este curso está diseñado para estudiantes de matemática en etapa de grado final con conocimientos básicos en ecuaciones diferenciales, programación y análisis numérico. El objetivo es introducirlos al mundo de los sistemas dinámicos y el control avanzado. Exploraremos cómo conceptos matemáticos como equilibrios, estabilidad, bifurcaciones e histéresis pueden ayudar a describir, predecir y hasta controlar fenómenos complejos en ecología y biomedicina.</p>
-            
-            <div class="curso-docentes">
-                <h4>👨‍🏫 Docente</h4>
-                <div class="docente-item">
-                    <a href="https://www.researchgate.net/profile/Marcelo-Actis" target="_blank">Marcelo Actis</a>
-                </div>
-            </div>
-            <p><strong>Coordinador:</strong> <a href="https://bicyt.conicet.gov.ar/fichas/p/eduardo-mario-garau">Eduardo Garau</a></p>
-
-            <!-- Botones de Materiales -->
-            <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
-                <a href="grupos/area_numerico.pdf" target="_blank" style="text-decoration: none; background-color: #198754; color: white; padding: 8px 12px; border-radius: 5px; font-size: 0.9em; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">👥 Presentación del área</a>
-            </div>
-        </div>
-    </details>
-
-    <!-- OPTIMIZACIÓN -->
-    <details>
-        <summary>Optimización</summary>
-        <div class="curso-content">
-            <span class="curso-area">Sábado 9 de Mayo</span>
-            <h3>Herramientas de Modelación Matemática y Optimización para la Toma de Decisiones</h3>
-            <p class="curso-descripcion">En este curso abordaremos los principios fundamentales de la programación matemática aplicada a la toma de decisiones. Se presentarán herramientas clave para formular y resolver problemas de optimización, como la programación lineal y mixta entera lineal, con un enfoque práctico. A través de un caso de estudio real, los estudiantes aprenderán a modelar y resolver un problema de optimización utilizando GAMSPy. Al finalizar, los estudiantes tendrán una visión sobre el uso de la programación matemática en la mejora de la toma de decisiones en diversos contextos.</p>
-            
-            <div class="curso-docentes">
-                <h4>👨‍🏫 Docentes</h4>
-                <div class="docente-item">
-                    <a href="https://bicyt.conicet.gov.ar/fichas/p/gabriela-corsano" target="_blank">Gabriela Corsano</a>, <a href="https://bicyt.conicet.gov.ar/fichas/p/nicolas-andres-vanzetti" target="_blank">Nicolás Vanzetti</a>
-                </div>
-            </div>
-            <p><strong>Coordinadora:</strong> <a href="https://bicyt.conicet.gov.ar/fichas/p/gabriela-corsano">Gabriela Corsano</a></p>
-
-            <!-- Botones de Materiales -->
-            <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
-                <a href="cursos/2026_madatop_optimizacion.pdf" target="_blank" style="text-decoration: none; background-color: #0d6efd; color: white; padding: 8px 12px; border-radius: 5px; font-size: 0.9em; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">📄 Material del curso</a>
-            </div>
-        </div>
-    </details>
-</section>
-
-    
-
-
-
-<section class="section" id="cronograma">
- <!-- SECCIÓN 1: CRONOGRAMA GENERAL (TABLA RESUMEN) -->
-  <h2>Cronograma general</h2>
-  <details style="margin-bottom: 20px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden;" open>
-    <summary style="padding: 15px; background-color: #f8f9fa; cursor: pointer; font-weight: bold; font-size: 1.2em;">
-      📋 Resumen de Horarios
-    </summary>
-    <div style="padding: 20px; overflow-x: auto;">
-      <style>
-        .tabla-cronograma { width: 100%; border-collapse: collapse; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; }
-        .tabla-cronograma th { background-color: #343a40; color: white; padding: 12px; text-align: left; border: 1px solid #dee2e6; }
-        .tabla-cronograma td { padding: 12px; border: 1px solid #dee2e6; vertical-align: top; }
-        .horario-celda { display: block; font-weight: bold; color: #495057; margin-bottom: 4px; font-size: 0.95em; }
-        .celda-vacia { background-color: #f8f9fa; }
-        /* Colores por índole */
-        .cat-academico { background-color: #e7f3ff; border-left: 5px solid #0d6efd; } /* Azul */
-        .cat-social { background-color: #fff3cd; border-left: 5px solid #ffc107; }    /* Amarillo */
-        .cat-comida { background-color: #d1e7dd; border-left: 5px solid #198754; }    /* Verde */
-        .cat-admin { background-color: #f8d7da; border-left: 5px solid #dc3545; }     /* Rojo */
-      </style>
-      <table class="tabla-cronograma">
-        <thead>
-          <tr>
-            <th>Bloque</th>
-            <th>Jueves 7/05</th>
-            <th>Viernes 8/05</th>
-            <th>Sábado 9/05</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Acreditación</strong></td>
-            <td class="cat-admin"><span class="horario-celda">08:00 - 09:00</span>📝 Acreditación</td>
-            <td class="celda-vacia"></td>
-            <td class="celda-vacia"></td>
-          </tr>
-          <tr>
-            <td><strong>Mañana I</strong></td>
-            <td class="cat-academico"><span class="horario-celda">09:00 - 10:30</span>📖 Análisis Armónico I</td>
-            <td class="cat-academico"><span class="horario-celda">09:00 - 10:30</span>📊 Datos I</td>
-            <td class="cat-academico"><span class="horario-celda">09:20 - 10:50</span>🔢 Análisis Numérico I</td>
-          </tr>
-          <tr>
-            <td><strong>Coffee Break</strong></td>
-            <td class="cat-comida"><span class="horario-celda">10:30 - 11:00</span>☕ Coffee Break</td>
-            <td class="cat-comida"><span class="horario-celda">10:30 - 11:00</span>☕ Coffee Break</td>
-            <td class="cat-comida"><span class="horario-celda">10:50 - 11:20</span>☕ Coffee Break</td>
-          </tr>
-          <tr>
-            <td><strong>Mañana II</strong></td>
-            <td class="cat-academico"><span class="horario-celda">11:00 - 12:30</span>📐 Lógica Algebraica I</td>
-            <td class="cat-academico"><span class="horario-celda">11:00 - 12:30</span>📉 Estadística I</td>
-            <td class="cat-academico"><span class="horario-celda">11:20 - 12:50</span>📈 Optimización I</td>
-          </tr>
-          <tr>
-            <td><strong>Mediodía</strong></td>
-            <td class="cat-social"><span class="horario-celda">12:30 - 13:00</span>🎲 Actividad Lúdica</td>
-            <td class="cat-admin"><span class="horario-celda">12:30 - 13:00</span>🎓 Becas y Posgrados</td>
-            <td class="cat-comida" rowspan="2"><span class="horario-celda">12:50 - 14:30</span>🍽️ Almuerzo (Incluido)</td>
-          </tr>
-          <tr>
-            <td><strong>Almuerzo</strong></td>
-            <td class="cat-comida"><span class="horario-celda">13:00 - 14:00</span>🍽️ Almuerzo</td>
-            <td class="cat-comida"><span class="horario-celda">13:00 - 14:30</span>🍽️ Almuerzo</td>
-          </tr>
-          <tr>
-            <td><strong>Tarde I</strong></td>
-            <td class="cat-academico"><span class="horario-celda">14:00 - 15:30</span>📖 Análisis Armónico II</td>
-            <td class="cat-academico"><span class="horario-celda">14:30 - 16:00</span>📊 Datos II</td>
-            <td class="cat-academico"><span class="horario-celda">14:30 - 16:00</span>🔢 Análisis Numérico II</td>
-          </tr>
-          <tr>
-            <td><strong>Coffee Break</strong></td>
-            <td class="cat-comida"><span class="horario-celda">15:30 - 16:00</span>☕ Coffee Break</td>
-            <td class="cat-comida"><span class="horario-celda">16:00 - 16:30</span>☕ Coffee Break</td>
-            <td class="cat-comida"><span class="horario-celda">16:00 - 16:30</span>☕ Coffee Break</td>
-          </tr>
-          <tr>
-            <td><strong>Tarde II</strong></td>
-            <td class="cat-academico"><span class="horario-celda">16:00 - 17:30</span>📐 Lógica Algebraica II</td>
-            <td class="cat-academico"><span class="horario-celda">16:30 - 18:00</span>📉 Estadística II</td>
-            <td class="cat-academico"><span class="horario-celda">16:30 - 18:00</span>📈 Optimización II</td>
-          </tr>
-          <tr>
-            <td><strong>Noche</strong></td>
-            <td class="cat-social">
-              <span class="horario-celda">18:00</span>🍺 Cervecería Santa Fe<br><br>
-              <span class="horario-celda">19:30</span>🥂 Brindis El Patio
-            </td>
-            <td class="cat-social"><span class="horario-celda">20:00</span>🧀 Brindis (Club Sarmiento)</td>
-            <td class="celda-vacia"></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </details>
-
-  <h2>Cronograma por día</h2>
-  <p style="margin-bottom: 30px;">Hacé clic en cada día para ver los detalles específicos:</p>
-
-  <details>
-    <summary>📅 Día 1 - Jueves 7 de Mayo (Análisis Armónico y Lógica Algebraica)</summary>
-    <div style="padding: 0 25px 20px;">
-      <div class="bloque"><div class="bloque-horario">📝 08:00 - 09:00 | Acreditación</div></div>
-      <div class="bloque"><div class="bloque-horario">🌅 09:00 - 10:30 | Análisis Armónico (primera parte)</div></div>
-      <div class="bloque">☕ 10:30 - 11:00 | Coffee Break</div>
-      <div class="bloque"><div class="bloque-horario">🌅 11:00 - 12:30 | Lógica Algebraica (primera parte)</div></div>
-      <div class="bloque" style="background-color: #fff3cd; border-radius: 4px; padding: 10px;">
-        <strong>🎲 12:30 - 13:00 | Actividad lúdica optativa</strong><br>
-        <small>Lugar: En el Octógono en planta baja.</small>
-      </div>
-      <div class="bloque">🍽️ 13:00 - 14:00 | Almuerzo</div>
-      <div class="bloque"><div class="bloque-horario">🌆 14:00 - 15:30 | Análisis Armónico (segunda parte)</div></div>
-      <div class="bloque">☕ 15:30 - 16:00 | Coffee Break</div>
-      <div class="bloque"><div class="bloque-horario">🌆 16:00 - 17:30 | Lógica Algebraica (segunda parte)</div></div>
-      <div class="bloque" style="border: 1px solid #ffc107; border-radius: 4px; padding: 10px; margin-top: 10px;">
-        <strong>🍺 18:00 | Visita a la Cervecería Santa Fe</strong><br>
-        <small>Recorrido histórico y proceso de elaboración (Gratuita). Cupos limitados, reservar al momento de la acreditación. 
-        <a href="https://www.paseodelacerveceria.com.ar/" target="_blank">Web de la Cervecería</a></small><br>
-        <strong>🥂 19:30 | Brindis en El Patio de la Cervecería</strong><br>
-        <small>Incluye un liso. Posibilidad de comprar comida y bebida extra.</small>
-      </div>
-    </div>
-  </details>
-
-  <details>
-    <summary>📅 Día 2 - Viernes 8 de Mayo (Datos y Estadística)</summary>
-    <div style="padding: 0 25px 20px;">
-      <div class="bloque"><div class="bloque-horario">🌅 09:00 - 10:30 | Datos (primera parte)</div></div>
-      <div class="bloque">☕ 10:30 - 11:00 | Coffee Break</div>
-      <div class="bloque"><div class="bloque-horario">🌅 11:00 - 12:30 | Estadística (primera parte)</div></div>
-      <div class="bloque" style="background-color: #e7f3ff; border-radius: 4px; padding: 10px;">
-        <strong>🎓 12:30 - 13:00 | Becas y posgrados (Actividad optativa)</strong><br>
-        <small>Oportunidades académicas después de la graduación.</small>
-      </div>
-      <div class="bloque">🍽️ 13:00 - 14:30 | Almuerzo</div>
-      <div class="bloque"><div class="bloque-horario">🌆 14:30 - 16:00 | Datos (segunda parte)</div></div>
-      <div class="bloque">☕ 16:00 - 16:30 | Coffee Break</div>
-      <div class="bloque"><div class="bloque-horario">🌆 16:30 - 18:00 | Estadística (segunda parte)</div></div>
-      <div class="bloque" style="border: 1px solid #dc3545; border-radius: 4px; padding: 10px; margin-top: 10px;">
-        <strong>🧀 20:00 | Brindis y picada en el Club Sarmiento</strong><br>
-        <small>Cierre de jornada. Confirmar asistencia al acreditarse. Incluye tabla de quesos; se puede comprar o llevar bebida/comida extra.</small>
-      </div>
-    </div>
-  </details>
-
-  <details>
-    <summary>📅 Día 3 - Sábado 9 de Mayo (Análisis Numérico y Optimización)</summary>
-    <div style="padding: 0 25px 20px;">
-      <div class="bloque"><div class="bloque-horario">🌅 9:20 - 10:50 | Análisis Numérico (primera parte)</div></div>
-      <div class="bloque">☕ 10:50 - 11:20 | Coffee Break</div>
-      <div class="bloque"><div class="bloque-horario">🌅 11:20 - 12:50 | Optimización (primera parte)</div></div>
-      <div class="bloque">🍽️ 12:50 - 14:30 | Almuerzo <strong>(Incluido para todos los participantes)</strong><br>
-      <small>Confirmar asistencia al momento de acreditarse.</small></div>
-      <div class="bloque"><div class="bloque-horario">🌆 14:30 - 16:00 | Análisis Numérico (segunda parte)</div></div>
-      <div class="bloque">☕ 16:00 - 16:30 | Coffee Break</div>
-      <div class="bloque"><div class="bloque-horario">🌆 16:30 - 18:00 | Optimización (segunda parte)</div></div>
-    </div>
-  </details>
-</section>
-
-
-<section class="section">
-    <h2>Información Importante</h2>
-    
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px;">
-        
-        <div>
-            <div style="margin-bottom: 25px;">
-                <h3>📜 Certificados</h3>
-                <p>Se entregarán certificados de asistencia a los participantes.</p>
-            </div>
-
-        <div style="margin-bottom: 25px;">
-                <h3>☕ Coffee Breaks</h3>
-                <p>Los coffee breaks están incluídos para todos los participantes.</p>
-            </div>
-
-            <div>
-                <h3>🏨 Alojamiento</h3>
-                <p style="font-size: 0.95em; color: #666; margin-bottom: 10px;">Hostels cercanos (reserva propia): </p>
-                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
-                    <a href="https://maps.app.goo.gl/v5peQSLSxrKD1weB8" target="_blank" style="color: #667eea; text-decoration: none; font-weight: bold;">Alojamiento Achalay</a><br>
-<a href="https://olohostelsantafe.aloha.co/" target="_blank" style="color: #667eea; text-decoration: none; font-weight: bold;">Olo Hostel</a><br>
-<a href="https://www.instagram.com/hotel_heyu/" target="_blank" style="color: #667eea; text-decoration: none; font-weight: bold;">Hotel Hey U!</a><br>
-                    <a href="https://hostalsantafe.com.ar/" target="_blank" style="color: #667eea; text-decoration: none; font-weight: bold;">Hostal Santa Fe de la Vera Cruz</a>
-                    <!-- <a href="https://www.instagram.com/muchobonitohostel?igsh=N3MzajN1amV2Zm04" target="_blank" style="color: #667eea; text-decoration: none; font-weight: bold;">Mucho Bonito</a> -->
-                    <!-- <a href="https://www.instagram.com/instalate.hostel?igsh=MWttNWxhYjA4Zmprdg==" target="_blank" style="color: #667eea; text-decoration: none; font-weight: bold;">Instalate Hostel</a> -->
-                </div>
-            </div>
-        </div>
-
-        <div style="border-left: 1px solid #eee; padding-left: 20px;">
-            <h3>💰 Ayuda Económica</h3>
-            <p>Se otorgarán una cantidad limitada de becas y medias becas (se requiere una asistencia mínima del 90% a las actividades).</p>
-            <ul style="padding-left: 20px; margin-bottom: 15px;">
-                <li><strong>Las becas:</strong> cubren alojamiento compartido (noches del 7 y 8 de mayo) y los almuerzos de los tres días.</li>
-                <li><strong>Las medias becas:</strong> cubren los almuerzos de los tres días.</li>
-            </ul>
-            
-            <div style="background-color: #fff5f5; color: #bc1a1a; padding: 10px 15px; border-radius: 4px; font-size: 0.9em; border-left: 3px solid #f8d7da; display: inline-block;">
-                ⚠️ <strong>Aclaración:</strong> No contamos con financiamiento para pasajes.
-            </div>
-        </div>
-    </div>
-
-</section>
-
-<section class="section" id="preinscripcion"></section>
-    <h2>Inscripción</h2>
-    
-    <div style="margin-bottom: 25px;">
-        <p style="font-size: 1.1em; margin-bottom: 10px;">
-            <strong style="color: #d32f2f;">Fecha límite: 12 de abril de 2026</strong> 
-            <span style="color: #888; margin: 0 10px;">|</span> 
-            <strong>Cupos limitados</strong>
-        </p>
-        <p>Para establecer prioridades se tendrán en cuenta los antecedentes de los postulantes.</p>
-    </div>
-
-    <div style="border-left: 4px solid #f0f0f0; padding-left: 20px; margin-bottom: 35px; color: #444;">
-        <p style="font-weight: bold; margin-bottom: 10px;">Para completar la inscripción, tené a mano un CV en formato pdf (máximo 2 páginas) con:</p>
-        <ul style="list-style-type: none; padding: 0; margin: 0;">
-            <li style="margin-bottom: 8px;">• Carrera de grado, grado de avance y materias aprobadas.</li>
-            <li style="margin-bottom: 8px;">• Promedio con y sin aplazos.</li>
-            <li style="margin-bottom: 8px;">• <strong>Graduados:</strong> fecha de finalización y actividad de posgrado (si tuvieras).</li>
-            <li>• Otra información que consideres de interés.</li>
+                <a class="ver" href="2026/">Ver edición →</a>
+            </li>
         </ul>
-    </div>
+    </section>
 
-    <div style="text-align: left;">
-        <a href="https://forms.gle/p4JaFJVKd478irsB6" class="cta-button" style="padding: 12px 25px; text-decoration: none; display: inline-block; font-weight: bold;">
-           Inscripción cerrada <!-- Ir al Formulario de Inscripción → -->
-        </a>
-    </div>
-</section>
 </div>
-
-<!-- SECCIÓN 3: AGRADECIMIENTOS / SPONSORS -->
-<hr style="border: 0; border-top: 1px solid #eee; margin: 40px 0;">
-
-<div style="text-align: center; padding: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
-  <h3 style="color: #495057; margin-bottom: 25px; font-weight: 600;">Agradecemos el apoyo de:</h3>
-  
-  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; align-items: center;">
-    
-    <!-- FIQ -->
-    <a href="https://www.fiq.unl.edu.ar/" target="_blank" style="text-decoration: none;">
-      <div class="sponsor-card" style="width: 200px; min-height: 120px; padding: 20px; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center;">
-        <!-- Si tienes el archivo local, cambia el src por: src="img/logo-fiq.png" -->
-        <img src="FIQ.png" 
-             alt="FIQ - UNL" 
-             style="max-width: 100%; max-height: 80px; object-fit: contain; margin-bottom: 10px;"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        
-        <!-- Texto de respaldo si la imagen falla -->
-        <span style="display: none; font-size: 1.1em; font-weight: bold; color: #004a8e;">FACULTAD DE INGENIERÍA QUÍMICA</span>
-      </div>
-    </a>
-
-    <!-- Tregar -->
-    <a href="https://www.tregar.com.ar/" target="_blank" style="text-decoration: none;">
-      <div class="sponsor-card" style="width: 200px; min-height: 120px; padding: 20px; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center;">
-        <!-- Si tienes el archivo local, cambia el src por: src="img/logo-tregar.png" -->
-        <img src="tregar.png" 
-             alt="Tregar" 
-             style="max-width: 90%; max-height: 80px; object-fit: contain; margin-bottom: 10px;"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        
-        <!-- Texto de respaldo si la imagen falla -->
-        <span style="display: none; font-size: 1.5em; font-weight: bold; color: #d32f2f;">Tregar</span>
-      </div>
-    </a>
-
-    <!-- Tercer Sponsor (Sin link) -->
-    <div class="sponsor-card" style="width: 200px; min-height: 120px; padding: 20px; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: default;">
-      
-      <!-- Cambia "img/logo-tercer-sponsor.png" por la ruta de tu archivo -->
-      <img src="Gisel.png" 
-           alt="Gisel Mahmud" 
-           style="max-width: 90%; max-height: 80px; object-fit: contain; margin-bottom: 10px;"
-           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-      
-      <!-- Texto de respaldo por si falla la carga de la imagen -->
-      <span style="display: none; font-size: 1.2em; font-weight: bold; color: #333; text-align: center;">NOMBRE DEL SPONSOR</span>
-    </div>
-    
-  </div>
-</div>
-
-<style>
-  .sponsor-card { transition: all 0.3s ease; border: 1px solid #f0f0f0; }
-  .sponsor-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15) !important;
-    border-color: #e0e0e0;
-  }
-</style>
-
-
 
 
 <footer>
@@ -624,10 +258,9 @@ En una primera etapa se estudiarán las funciones peso junto a algunas de sus pr
         </div>
     </div>
     <div class="footer-bottom">
-        © 2026 I Escuela MADATOP - Departamento de Matemática, Facultad de Ingeniería Química, Universidad Nacional del Litoral, Santa Fe, Argentina.
+        © Escuela MADATOP - Departamento de Matemática, Facultad de Ingeniería Química, Universidad Nacional del Litoral, Santa Fe, Argentina.
     </div>
 </footer>
 
 </body>
 </html>
-
